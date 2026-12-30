@@ -62,7 +62,7 @@ export default function HeavenlyBraids() {
           <a href="#studio" onClick={closeMenu}>The experience</a>
           <a href="#faq" onClick={closeMenu}>Good to know</a>
         </nav>
-        <a className={styles.headerCta} href={enquiryHref(selected)}>Enquire to book <span aria-hidden="true">↗</span></a>
+        <a className={styles.headerCta} href={enquiryHref(selected)}>Enquire to book </a>
       </header>
 
       <div id="main-content">
@@ -77,8 +77,8 @@ export default function HeavenlyBraids() {
             <h1 id="hero-title">A style that<br />feels like <em>you.</em></h1>
             <p className={styles.heroText}>Braids with character, considered detail and a finish that lets your own style lead.</p>
             <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href="#looks">Explore the looks <span aria-hidden="true">↗</span></a>
-              <a className={styles.quietLink} href={enquiryHref(selected)}>Make an enquiry <span aria-hidden="true">↗</span></a>
+              <a className={styles.primaryButton} href="#looks">Explore the looks </a>
+              <a className={styles.quietLink} href={enquiryHref(selected)}>Make an enquiry </a>
             </div>
             <div className={styles.heroFootnote}><span>PERSONAL STYLE</span><span>THOUGHTFUL DETAIL</span><span>MADE TO FEEL YOURS</span></div>
           </div>
@@ -98,12 +98,12 @@ export default function HeavenlyBraids() {
           <div className={styles.lookGrid}>
             {stylesList.map((item, index) => (
               <button type="button" key={item.name} className={selected === item.name ? styles.lookCardSelected : styles.lookCard} onClick={() => setSelected(item.name)} aria-pressed={selected === item.name}>
-                <span className={styles.lookImageWrap}><img src={item.image} alt={item.alt} loading="lazy" /><span className={styles.lookNumber}>0{index + 1}</span><span className={styles.lookSelect}>{selected === item.name ? "Selected" : "Explore style"} <b aria-hidden="true">↗</b></span></span>
+                <span className={styles.lookImageWrap}><img src={item.image} alt={item.alt} loading="lazy" /><span className={styles.lookNumber}>0{index + 1}</span><span className={styles.lookSelect}>{selected === item.name ? "Selected" : "Explore style"} </span></span>
                 <span className={styles.lookInfo}><strong>{item.name}</strong><small>{item.note}</small></span>
               </button>
             ))}
           </div>
-          <div className={styles.selectionBar}><span>YOUR CURRENT PICK</span><strong>{selected}</strong><a href={enquiryHref(selected)}>Enquire about this look <span aria-hidden="true">↗</span></a></div>
+          <div className={styles.selectionBar}><span>YOUR CURRENT PICK</span><strong>{selected}</strong><a href={enquiryHref(selected)}>Enquire about this look </a></div>
         </section>
 
         <section className={styles.services} id="services">
@@ -111,13 +111,13 @@ export default function HeavenlyBraids() {
             <p className={styles.eyebrow}>MAKE IT YOURS</p>
             <h2>The details<br />make the <em>difference.</em></h2>
             <p>Length, size, parting and finish all shape the final look. Tell the studio what you have in mind and work through the details together.</p>
-            <a className={styles.textLink} href={enquiryHref(selected)}>Talk through your style <span aria-hidden="true">↗</span></a>
+            <a className={styles.textLink} href={enquiryHref(selected)}>Talk through your style </a>
           </div>
           <div className={styles.styleSelector}>
             <div className={styles.selectorTop}><span>STYLE GUIDE</span><span>SELECT A LOOK</span></div>
             {stylesList.map((item, index) => (
               <button type="button" key={item.name} className={selected === item.name ? styles.styleActive : styles.styleRow} onClick={() => setSelected(item.name)} aria-pressed={selected === item.name}>
-                <span className={styles.styleIndex}>0{index + 1}</span><span className={styles.styleName}>{item.name}</span><span className={styles.styleAction}>{selected === item.name ? "Your selection" : "Choose"} <b aria-hidden="true">↗</b></span>
+                <span className={styles.styleIndex}>0{index + 1}</span><span className={styles.styleName}>{item.name}</span><span className={styles.styleAction}>{selected === item.name ? "Your selection" : "Choose"} </span>
               </button>
             ))}
             <div className={styles.selectorDetail}><span>SELECTED LOOK</span><strong>{selectedStyle.name}</strong><p>{selectedStyle.note}</p></div>
@@ -134,7 +134,7 @@ export default function HeavenlyBraids() {
             <h2>Come as you are.<br /><em>Leave feeling good.</em></h2>
             <p>We want the experience to feel personal from the first conversation to the final look. Clear details, considered styling and space to get the finish right.</p>
             <div className={styles.studioPrinciples}><div><span>01</span><strong>Listen first</strong><small>Your ideas set the direction.</small></div><div><span>02</span><strong>Mind the detail</strong><small>The finish matters as much as the style.</small></div><div><span>03</span><strong>Keep it personal</strong><small>A look that feels like your own.</small></div></div>
-            <a className={styles.lightButton} href={enquiryHref(selected)}>Start a conversation <span aria-hidden="true">↗</span></a>
+            <a className={styles.lightButton} href={enquiryHref(selected)}>Start a conversation </a>
           </div>
         </section>
 
@@ -145,7 +145,7 @@ export default function HeavenlyBraids() {
             <div className={styles.bookingStep}><span>01</span><div><strong>Choose your look</strong><p>Pick a style or send a reference photo.</p></div></div>
             <div className={styles.bookingStep}><span>02</span><div><strong>Share the details</strong><p>Let the studio know your preferred length and finish.</p></div></div>
             <div className={styles.bookingStep}><span>03</span><div><strong>Confirm your appointment</strong><p>Check availability, pricing and any deposit directly.</p></div></div>
-            <a className={styles.primaryButton} href={enquiryHref(selected)}>Enquire about {selected} <span aria-hidden="true">↗</span></a>
+            <a className={styles.primaryButton} href={enquiryHref(selected)}>Enquire about {selected} </a>
             <p className={styles.bookingNote}>This opens an email enquiry. Your appointment is only confirmed once the studio replies.</p>
           </div>
         </section>
@@ -159,13 +159,13 @@ export default function HeavenlyBraids() {
           <p className={styles.eyebrow}>HEAVENLYBRAIDS · SOUTH LONDON</p>
           <h2>Your next look<br />starts with <em>a hello.</em></h2>
           <p>Have a style in mind? We’d love to hear about it.</p>
-          <a href={enquiryHref(selected)} className={styles.lastWordButton}>Write to HeavenlyBraids <span aria-hidden="true">↗</span></a>
+          <a href={enquiryHref(selected)} className={styles.lastWordButton}>Write to HeavenlyBraids </a>
         </section>
       </div>
 
       <footer className={styles.footer}>
         <a className={styles.brand} href="#home" aria-label="HeavenlyBraids home"><span className={styles.brandMark}>H<span>.</span></span><span className={styles.brandName}>HEAVENLY<span>BRAIDS</span><small>YOUR HAIR, YOUR CROWN.</small></span></a>
-        <div className={styles.footerLinks}><a href="#looks">The looks</a><a href="#services">Find your style</a><a href="#faq">FAQs</a><a href={enquiryHref(selected)}>Enquiries ↗</a></div>
+        <div className={styles.footerLinks}><a href="#looks">The looks</a><a href="#services">Find your style</a><a href="#faq">FAQs</a><a href={enquiryHref(selected)}>Enquiries</a></div>
         <span className={styles.footerArea}>SOUTH LONDON</span>
       </footer>
       <div className={styles.bottomLine}><span>© HEAVENLYBRAIDS</span><span>MADE PERSONAL, ALWAYS.</span></div>
