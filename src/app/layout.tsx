@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Shared";
+import { SiteChrome } from "@/components/SiteChrome";
 import { site } from "@/data/portfolio";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -52,9 +51,7 @@ export default function RootLayout({
       </head>
       <body>
         <div id="top" />
-        <Header />
-        {children}
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
