@@ -282,7 +282,7 @@ export function Header() {
     </svg>
   );
 
-  if (pathname.startsWith("/concepts/heavenlybraids")) return null;
+  if (pathname.startsWith("/concepts/heavenlybraids") || pathname.startsWith("/heavenlybraids")) return null;
 
   return (
     <>
