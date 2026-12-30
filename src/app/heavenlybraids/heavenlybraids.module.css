@@ -228,6 +228,7 @@
   .page section[id]{scroll-margin-top:78px}
 }
 @media(prefers-reduced-motion:reduce){
+  .page{scroll-behavior:auto}
   .heroVisual.revealReady,.studioImage.revealReady,
   .heroVisual.revealReady.revealed,.studioImage.revealReady.revealed,
   .lookCard.revealReady .lookImageWrap,.lookCardSelected.revealReady .lookImageWrap{
