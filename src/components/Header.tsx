@@ -29,7 +29,6 @@ function applyDocumentTheme(theme: "light" | "dark") {
 
 export function Header() {
   const pathname = usePathname();
-  if (pathname.startsWith("/concepts/heavenlybraids")) return null;
   const [theme, setTheme] = useState("light");
   const [themePreference, setThemePreference] =
     useState<ThemePreference>("light");
@@ -282,6 +281,8 @@ export function Header() {
       <path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" />
     </svg>
   );
+
+  if (pathname.startsWith("/concepts/heavenlybraids")) return null;
 
   return (
     <>
