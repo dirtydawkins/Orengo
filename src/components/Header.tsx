@@ -282,6 +282,8 @@ export function Header() {
     </svg>
   );
 
+  if (pathname.startsWith("/concepts/heavenlybraids")) return null;
+
   return (
     <>
       <a className="skip" href="#main">
