@@ -3,88 +3,172 @@
 import { useState } from "react";
 import styles from "./heavenlybraids.module.css";
 
-const services = [
-  { name: "Knotless braids", detail: "Lightweight, seamless braids with a natural finish.", image: "one" },
-  { name: "Boho braids", detail: "A softer look with texture and movement.", image: "two" },
-  { name: "Fulani braids", detail: "Expressive patterns with beautiful detail.", image: "three" },
-  { name: "Cornrows", detail: "Clean parts and classic protective styling.", image: "four" },
+const email = "nay.rxse12@gmail.com";
+
+const stylesList = [
+  { name: "Knotless braids", note: "A clean, lightweight finish with room to make it your own.", image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1200&q=88", alt: "Close detail of a braided hairstyle" },
+  { name: "Boho braids", note: "Soft texture and a little movement through the lengths.", image: "https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1200&q=88", alt: "Textured braided hair styling" },
+  { name: "Fulani braids", note: "Expressive parting and detail-led protective styling.", image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=88", alt: "Detailed braided hair look" },
+  { name: "Cornrows", note: "A timeless look shaped by neat lines and precision.", image: "https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=1200&q=88", alt: "Cornrow-inspired braided hairstyle" },
 ];
 
 const faqs = [
-  { q: "How do I choose the right style?", a: "Browse the styles and choose the look you have in mind. The studio can help confirm the best option for your hair length, texture and preferred finish." },
-  { q: "How should I prepare for my appointment?", a: "Arrive with your hair clean and detangled unless the studio has advised otherwise. Any specific preparation instructions can be confirmed when arranging your appointment." },
-  { q: "Is a deposit required?", a: "Deposit requirements and payment instructions should be confirmed with the studio when your appointment is arranged." },
-  { q: "Where are appointments based?", a: "HeavenlyBraids serves clients in South London. Please confirm the appointment location directly with the studio before travelling." },
+  { q: "Not sure which style to choose?", a: "Send the studio a reference photo and a note about the look you have in mind. They can help you work out the right style, length and finish before you arrange a visit." },
+  { q: "How should I prepare my hair?", a: "Preparation can vary by style. Ask the studio what they need you to do before your appointment so you arrive with the right preparation." },
+  { q: "How do I confirm a price or deposit?", a: "Pricing and any deposit requirements are confirmed directly with the studio once your preferred style and details are understood." },
+  { q: "Where are appointments based?", a: "HeavenlyBraids serves clients in South London. The exact appointment location is confirmed directly before your visit." },
 ];
+
+function enquiryHref(style: string) {
+  const subject = encodeURIComponent(`HeavenlyBraids appointment enquiry — ${style}`);
+  const body = encodeURIComponent(`Hello HeavenlyBraids,
+
+I'm interested in booking ${style.toLowerCase()}.
+
+Could you let me know the next available appointment and the details I should know before booking?
+
+Thank you.`);
+  return `mailto:${email}?subject=${subject}&body=${body}`;
+}
 
 export default function HeavenlyBraids() {
   const [selected, setSelected] = useState("Knotless braids");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const selectedStyle = stylesList.find((item) => item.name === selected) ?? stylesList[0];
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <main className={styles.page}>
-      <div className={styles.topline}><span>HEAVENLYBRAIDS</span><span>BEAUTY IN EVERY DETAIL</span><span>SOUTH LONDON</span></div>
+      <a className={styles.skipLink} href="#main-content">Skip to content</a>
+      <div className={styles.topline}>
+        <span>HEAVENLYBRAIDS</span>
+        <span className={styles.toplineCentre}>BRAIDING · PROTECTIVE STYLING</span>
+        <span>SOUTH LONDON</span>
+      </div>
+
       <header className={styles.header}>
-        <a className={styles.brand} href="#home" aria-label="HeavenlyBraids home">
-          <span className={styles.brandMark}>H<span>.</span></span>
+        <a className={styles.brand} href="#home" aria-label="HeavenlyBraids home" onClick={closeMenu}>
+          <span className={styles.brandMark} aria-hidden="true">H<span>.</span></span>
           <span className={styles.brandName}>HEAVENLY<span>BRAIDS</span><small>YOUR HAIR, YOUR CROWN.</small></span>
         </a>
-        <nav aria-label="Main navigation">
-          <a href="#styles">Styles</a><a href="#services">Services</a><a href="#about">Our approach</a><a href="#faq">FAQs</a>
+        <button className={styles.menuToggle} type="button" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+          <span>{menuOpen ? "Close" : "Menu"}</span><i aria-hidden="true">{menuOpen ? "−" : "+"}</i>
+        </button>
+        <nav id="site-navigation" className={menuOpen ? styles.navOpen : styles.nav} aria-label="Main navigation">
+          <a href="#looks" onClick={closeMenu}>The looks</a>
+          <a href="#services" onClick={closeMenu}>Find your style</a>
+          <a href="#studio" onClick={closeMenu}>The experience</a>
+          <a href="#faq" onClick={closeMenu}>Good to know</a>
         </nav>
-        <a className={styles.headerCta} href="#booking">Book an appointment</a>
+        <a className={styles.headerCta} href={enquiryHref(selected)}>Enquire to book <span aria-hidden="true">↗</span></a>
       </header>
 
-      <section className={styles.hero} id="home">
-        <div className={styles.heroImage}>
-          <span className={styles.heroImageTag}>THE HEAVENLYBRAIDS EXPERIENCE</span>
-        </div>
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>BRAIDED WITH INTENTION</p>
-          <h1>Your hair.<br /><em>Your moment.</em></h1>
-          <p className={styles.heroText}>Beautiful protective styles, thoughtful detail and a look that feels entirely your own.</p>
-          <div className={styles.heroActions}><a className={styles.primaryButton} href="#styles">Explore the styles</a><a className={styles.secondaryButton} href="#booking">Plan your visit</a></div>
-          <div className={styles.heroMeta}><span>01 — PERSONAL STYLE</span><span>02 — CAREFUL DETAIL</span><span>03 — CONFIDENT FINISH</span></div>
-        </div>
-      </section>
+      <div id="main-content">
+        <section className={styles.hero} id="home" aria-labelledby="hero-title">
+          <div className={styles.heroVisual}>
+            <img className={styles.heroImage} src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1900&q=90" alt="A considered beauty and hair styling scene" fetchPriority="high" />
+            <div className={styles.heroImageNote}><span>THE ART OF THE FINISH</span><span>01 / 04</span></div>
+            <div className={styles.heroSeal}><span>H</span><small>HEAVENLY<br />BRAIDS</small></div>
+          </div>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}><span className={styles.eyebrowDash} /> A LITTLE TIME, WELL SPENT</p>
+            <h1 id="hero-title">A style that<br />feels like <em>you.</em></h1>
+            <p className={styles.heroText}>Braids with character, considered detail and a finish that lets your own style lead.</p>
+            <div className={styles.heroActions}>
+              <a className={styles.primaryButton} href="#looks">Explore the looks <span aria-hidden="true">↗</span></a>
+              <a className={styles.quietLink} href={enquiryHref(selected)}>Make an enquiry <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className={styles.heroFootnote}><span>PERSONAL STYLE</span><span>THOUGHTFUL DETAIL</span><span>MADE TO FEEL YOURS</span></div>
+          </div>
+        </section>
 
-      <section className={styles.intro} id="about">
-        <p className={styles.eyebrow}>WELCOME TO HEAVENLYBRAIDS</p>
-        <h2>More than a style.<br /><em>It’s how you feel.</em></h2>
-        <p>From timeless classics to a fresh new look, every braid is an opportunity to express your style. Find inspiration, explore the services and make space for a little self-care.</p>
-        <span className={styles.introRule}>A GOOD LOOK STARTS WITH THE DETAILS</span>
-      </section>
+        <section className={styles.manifesto} aria-label="Our point of view">
+          <p className={styles.eyebrow}>THE HEAVENLYBRAIDS POINT OF VIEW</p>
+          <p className={styles.manifestoLine}>Good braids do more than complete a look. <em>They change how you carry it.</em></p>
+          <span className={styles.manifestoSign}>A NOTE ON PERSONAL STYLE — HB / 01</span>
+        </section>
 
-      <section className={styles.stylesSection} id="styles">
-        <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>THE STYLE JOURNAL</p><h2>Find your <em>signature.</em></h2></div><p>Explore a selection of braided looks and find the one that feels right for you.</p></div>
-        <div className={styles.gallery}>
-          <article className={styles.galleryCard + " " + styles.galleryOne}><div className={styles.galleryPhoto} /><div className={styles.galleryCaption}><span>01 / EVERYDAY ELEGANCE</span><h3>Knotless braids</h3><p>Light, neat and effortlessly versatile.</p></div></article>
-          <article className={styles.galleryCard + " " + styles.galleryTwo}><div className={styles.galleryPhoto} /><div className={styles.galleryCaption}><span>02 / SOFT TEXTURE</span><h3>Boho braids</h3><p>Movement, texture and a relaxed finish.</p></div></article>
-          <article className={styles.galleryCard + " " + styles.galleryThree}><div className={styles.galleryPhoto} /><div className={styles.galleryCaption}><span>03 / ROOTED IN DETAIL</span><h3>Fulani braids</h3><p>Beautiful patterns with personality.</p></div></article>
-          <article className={styles.galleryCard + " " + styles.galleryFour}><div className={styles.galleryPhoto} /><div className={styles.galleryCaption}><span>04 / TIMELESS CLASSIC</span><h3>Cornrows</h3><p>Clean lines and a confident finish.</p></div></article>
-        </div>
-      </section>
+        <section className={styles.looks} id="looks">
+          <div className={styles.sectionIntro}>
+            <div><p className={styles.eyebrow}>A FEW WAYS TO WEAR IT</p><h2>Find your<br /><em>kind of beautiful.</em></h2></div>
+            <p>Start with a look that catches your eye. The details can be shaped around the finish you want.</p>
+          </div>
+          <div className={styles.lookGrid}>
+            {stylesList.map((item, index) => (
+              <button type="button" key={item.name} className={selected === item.name ? styles.lookCardSelected : styles.lookCard} onClick={() => setSelected(item.name)} aria-pressed={selected === item.name}>
+                <span className={styles.lookImageWrap}><img src={item.image} alt={item.alt} loading="lazy" /><span className={styles.lookNumber}>0{index + 1}</span><span className={styles.lookSelect}>{selected === item.name ? "Selected" : "Explore style"} <b aria-hidden="true">↗</b></span></span>
+                <span className={styles.lookInfo}><strong>{item.name}</strong><small>{item.note}</small></span>
+              </button>
+            ))}
+          </div>
+          <div className={styles.selectionBar}><span>YOUR CURRENT PICK</span><strong>{selected}</strong><a href={enquiryHref(selected)}>Enquire about this look <span aria-hidden="true">↗</span></a></div>
+        </section>
 
-      <section className={styles.services} id="services">
-        <div className={styles.servicesIntro}><p className={styles.eyebrow}>MADE FOR YOUR MOMENT</p><h2>The right style<br /><em>starts here.</em></h2><p>Choose the look you love. We can confirm the length, finish and appointment details with you before your visit.</p><a className={styles.textLink} href="#booking">Find your appointment</a></div>
-        <div className={styles.serviceList}>{services.map((service, index) => <button key={service.name} type="button" className={selected === service.name ? styles.serviceActive : styles.serviceItem} onClick={() => setSelected(service.name)}><span className={styles.serviceNumber}>0{index + 1}</span><span className={styles.serviceText}><strong>{service.name}</strong><small>{service.detail}</small></span><span className={styles.serviceMark}>{selected === service.name ? "Selected" : "View style"}</span></button>)}</div>
-      </section>
+        <section className={styles.services} id="services">
+          <div className={styles.servicesCopy}>
+            <p className={styles.eyebrow}>MAKE IT YOURS</p>
+            <h2>The details<br />make the <em>difference.</em></h2>
+            <p>Length, size, parting and finish all shape the final look. Tell the studio what you have in mind and work through the details together.</p>
+            <a className={styles.textLink} href={enquiryHref(selected)}>Talk through your style <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className={styles.styleSelector}>
+            <div className={styles.selectorTop}><span>STYLE GUIDE</span><span>SELECT A LOOK</span></div>
+            {stylesList.map((item, index) => (
+              <button type="button" key={item.name} className={selected === item.name ? styles.styleActive : styles.styleRow} onClick={() => setSelected(item.name)} aria-pressed={selected === item.name}>
+                <span className={styles.styleIndex}>0{index + 1}</span><span className={styles.styleName}>{item.name}</span><span className={styles.styleAction}>{selected === item.name ? "Your selection" : "Choose"} <b aria-hidden="true">↗</b></span>
+              </button>
+            ))}
+            <div className={styles.selectorDetail}><span>SELECTED LOOK</span><strong>{selectedStyle.name}</strong><p>{selectedStyle.note}</p></div>
+          </div>
+        </section>
 
-      <section className={styles.aboutBand}>
-        <div className={styles.aboutPhoto} role="img" aria-label="Braided hair styling detail" />
-        <div className={styles.aboutCopy}><p className={styles.eyebrow}>THE HEAVENLYBRAIDS DIFFERENCE</p><h2>Time for you.<br /><em>Made personal.</em></h2><p>Your appointment should feel as good as the finished look. We believe in thoughtful styling, clear communication and taking the time to get the details right.</p><a href="#booking" className={styles.lightButton}>Make an enquiry</a></div>
-      </section>
+        <section className={styles.studio} id="studio">
+          <div className={styles.studioImage}>
+            <img src="https://images.unsplash.com/photo-1592647420148-bfcc177e2117?auto=format&fit=crop&w=1500&q=88" alt="Close-up hair styling detail" loading="lazy" />
+            <span>CARE IN EVERY PART</span>
+          </div>
+          <div className={styles.studioCopy}>
+            <p className={styles.eyebrow}>THE EXPERIENCE</p>
+            <h2>Come as you are.<br /><em>Leave feeling good.</em></h2>
+            <p>We want the experience to feel personal from the first conversation to the final look. Clear details, considered styling and space to get the finish right.</p>
+            <div className={styles.studioPrinciples}><div><span>01</span><strong>Listen first</strong><small>Your ideas set the direction.</small></div><div><span>02</span><strong>Mind the detail</strong><small>The finish matters as much as the style.</small></div><div><span>03</span><strong>Keep it personal</strong><small>A look that feels like your own.</small></div></div>
+            <a className={styles.lightButton} href={enquiryHref(selected)}>Start a conversation <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
 
-      <section className={styles.booking} id="booking">
-        <div className={styles.bookingCopy}><p className={styles.eyebrow}>YOUR NEXT LOOK STARTS HERE</p><h2>Let’s find<br /><em>your style.</em></h2><p>Tell the studio what you have in mind and confirm the best appointment option for you.</p><div className={styles.bookingSelected}><span>YOUR STYLE</span><strong>{selected}</strong></div></div>
-        <div className={styles.bookingSteps}><div className={styles.bookingStep}><span>01</span><div><strong>Choose your look</strong><p>Explore the styles and select the one you love.</p></div></div><div className={styles.bookingStep}><span>02</span><div><strong>Confirm the details</strong><p>Discuss length, finish, timing and any preparation.</p></div></div><div className={styles.bookingStep}><span>03</span><div><strong>Arrange your appointment</strong><p>The studio will confirm availability and any deposit requirements.</p></div></div><a className={styles.primaryButton} href="#contact">Continue with {selected}</a><p className={styles.bookingNote}>Appointment availability and deposit details are confirmed directly with the studio.</p></div>
-      </section>
+        <section className={styles.booking} id="booking">
+          <div className={styles.bookingIntro}><p className={styles.eyebrow}>WHEN YOU’RE READY</p><h2>Let’s talk<br /><em>about your look.</em></h2><p>Tell us what you’re thinking and we’ll take it from there. Your style selection will be included in the enquiry.</p><div className={styles.bookingChoice}><span>YOUR SELECTED STYLE</span><strong>{selected}</strong></div></div>
+          <div className={styles.bookingPanel}>
+            <div className={styles.bookingPanelHead}><span>THE FIRST STEP</span><span>01 — 03</span></div>
+            <div className={styles.bookingStep}><span>01</span><div><strong>Choose your look</strong><p>Pick a style or send a reference photo.</p></div></div>
+            <div className={styles.bookingStep}><span>02</span><div><strong>Share the details</strong><p>Let the studio know your preferred length and finish.</p></div></div>
+            <div className={styles.bookingStep}><span>03</span><div><strong>Confirm your appointment</strong><p>Check availability, pricing and any deposit directly.</p></div></div>
+            <a className={styles.primaryButton} href={enquiryHref(selected)}>Enquire about {selected} <span aria-hidden="true">↗</span></a>
+            <p className={styles.bookingNote}>This opens an email enquiry. Your appointment is only confirmed once the studio replies.</p>
+          </div>
+        </section>
 
-      <section className={styles.faq} id="faq"><div className={styles.faqHeading}><p className={styles.eyebrow}>GOOD TO KNOW</p><h2>A few things<br /><em>you may wonder.</em></h2></div><div className={styles.faqList}>{faqs.map((faq, i) => <div className={styles.faqItem} key={faq.q}><button type="button" onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}><span>{faq.q}</span><i>{openFaq === i ? "−" : "+"}</i></button>{openFaq === i && <p>{faq.a}</p>}</div>)}</div></section>
+        <section className={styles.faq} id="faq">
+          <div className={styles.faqIntro}><p className={styles.eyebrow}>BEFORE YOU GET IN TOUCH</p><h2>A few little<br /><em>details.</em></h2><p>Some helpful things to know before arranging your visit.</p></div>
+          <div className={styles.faqList}>{faqs.map((faq, index) => <div className={styles.faqItem} key={faq.q}><button type="button" onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index}><span className={styles.faqIndex}>0{index + 1}</span><span>{faq.q}</span><i aria-hidden="true">{openFaq === index ? "−" : "+"}</i></button>{openFaq === index && <p>{faq.a}</p>}</div>)}</div>
+        </section>
 
-      <section className={styles.contact} id="contact"><p className={styles.eyebrow}>HEAVENLYBRAIDS · SOUTH LONDON</p><h2>Ready for a look<br /><em>that feels like you?</em></h2><p>Choose your style and get in touch with the studio to arrange your appointment.</p><a href="#booking" className={styles.contactButton}>Explore booking details</a></section>
-      <footer className={styles.footer}><a className={styles.brand} href="#home"><span className={styles.brandMark}>H<span>.</span></span><span className={styles.brandName}>HEAVENLY<span>BRAIDS</span><small>YOUR HAIR, YOUR CROWN.</small></span></a><div className={styles.footerLinks}><a href="#styles">Styles</a><a href="#services">Services</a><a href="#faq">FAQs</a><a href="#booking">Appointments</a></div><span className={styles.footerArea}>SOUTH LONDON</span></footer>
-      <div className={styles.bottomLine}>HEAVENLYBRAIDS <span>BEAUTY IN EVERY DETAIL</span></div>
+        <section className={styles.lastWord}>
+          <p className={styles.eyebrow}>HEAVENLYBRAIDS · SOUTH LONDON</p>
+          <h2>Your next look<br />starts with <em>a hello.</em></h2>
+          <p>Have a style in mind? We’d love to hear about it.</p>
+          <a href={enquiryHref(selected)} className={styles.lastWordButton}>Write to HeavenlyBraids <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+
+      <footer className={styles.footer}>
+        <a className={styles.brand} href="#home" aria-label="HeavenlyBraids home"><span className={styles.brandMark}>H<span>.</span></span><span className={styles.brandName}>HEAVENLY<span>BRAIDS</span><small>YOUR HAIR, YOUR CROWN.</small></span></a>
+        <div className={styles.footerLinks}><a href="#looks">The looks</a><a href="#services">Find your style</a><a href="#faq">FAQs</a><a href={enquiryHref(selected)}>Enquiries ↗</a></div>
+        <span className={styles.footerArea}>SOUTH LONDON</span>
+      </footer>
+      <div className={styles.bottomLine}><span>© HEAVENLYBRAIDS</span><span>MADE PERSONAL, ALWAYS.</span></div>
     </main>
   );
 }
