@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HeavenlyBraidsConcept from "@/app/concepts/heavenlybraids/HeavenlyBraidsConcept";
+import HeavenlyBraidsConcept from "./HeavenlyBraidsSite";
 
 export const metadata: Metadata = {
   title: { absolute: "HeavenlyBraids | Braiding & Protective Styles" },
