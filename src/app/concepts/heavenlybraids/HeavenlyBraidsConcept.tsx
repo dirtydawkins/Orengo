@@ -9,7 +9,7 @@ const services = [
   { name: "Fulani braids", note: "A detailed look with expressive patterns", tag: "TIMELESS" },
   { name: "Cornrows", note: "Clean lines, classic finish, made to suit you", tag: "CLASSIC" },
 ];
-const dates = ["Fri 09 Jan", "Sat 10 Jan", "Mon 12 Jan", "Tue 13 Jan"];
+const dates = ["Fri 01 Jan", "Sat 02 Jan", "Mon 04 Jan", "Tue 05 Jan"];
 const times = ["10:00", "12:30", "14:00", "16:00"];
 
 export default function HeavenlyBraidsConcept() {
