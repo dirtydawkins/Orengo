@@ -24,7 +24,7 @@ export default function HeavenlyBraidsConcept() {
   }
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} heavenly-braids-concept`}>
       <div className={styles.previewBar}>
         <span><i /> CONCEPT PREVIEW</span>
         <span>DESIGNED BY LAMECK ORENGO</span>
