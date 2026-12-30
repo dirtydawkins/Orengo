@@ -39,7 +39,7 @@ export default function HeavenlyBraidsConcept() {
           <a href="#experience">THE EXPERIENCE</a>
           <a href="#booking">BOOKING</a>
         </nav>
-        <a className={styles.headerCta} href="#booking">BOOK AN APPOINTMENT <span>↗</span></a>
+        <a className={styles.headerCta} href="#booking">BOOK AN APPOINTMENT</a>
       </header>
 
       <section className={styles.hero} id="home">
@@ -48,12 +48,12 @@ export default function HeavenlyBraidsConcept() {
           <span className={styles.imageLabel}>PROTECTIVE STYLING · SOUTH LONDON</span>
         </div>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>THE ART OF THE FINISH</p>
-          <h1>Good hair.<br /><em>Good energy.</em></h1>
-          <p className={styles.heroText}>Thoughtful braiding, beautiful detail, and a style that feels like you. Your next look starts here.</p>
+          <p className={styles.eyebrow}>BRAIDING, WITH CARE</p>
+          <h1>Braids, done<br /><em>beautifully.</em></h1>
+          <p className={styles.heroText}>A braiding appointment should feel easy from the first message to the finished style. Find a look, choose a time, and we’ll take it from there.</p>
           <div className={styles.heroActions}>
-            <a className={styles.primaryButton} href="#booking">FIND YOUR APPOINTMENT <span>↗</span></a>
-            <a className={styles.textButton} href="#styles">EXPLORE THE STYLES ↓</a>
+            <a className={styles.primaryButton} href="#booking">FIND YOUR APPOINTMENT</a>
+            <a className={styles.textButton} href="#styles">EXPLORE THE STYLES </a>
           </div>
           <div className={styles.heroFoot}><span>01 / PERSONAL STYLE</span><span>02 / CAREFUL DETAIL</span><span>03 / CONFIDENT FINISH</span></div>
         </div>
@@ -61,14 +61,14 @@ export default function HeavenlyBraidsConcept() {
 
       <section className={styles.intro} id="experience">
         <p className={styles.eyebrow}>A LITTLE ABOUT THE EXPERIENCE</p>
-        <h2>Not just a hairstyle.<br /><em>A whole feeling.</em></h2>
-        <p>From the first conversation to the final touch, the experience should feel considered, personal, and easy. Choose a look, tell us what you have in mind, and let’s plan your appointment.</p>
+        <h2>A style that feels<br /><em>like you.</em></h2>
+        <p>The details matter. Explore a few styles, choose the service you’re interested in, and share your preferred appointment time.</p>
       </section>
 
       <section className={styles.stylesSection} id="styles">
         <div className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>THE STYLE EDIT / 01</p><h2>Find your <em>look.</em></h2></div>
-          <p>A starting point for your next style. Final details and suitability can be confirmed during your consultation.</p>
+          <div><p className={styles.eyebrow}>HAIRSTYLES / 01</p><h2>Browse the <em>styles.</em></h2></div>
+          <p>A few styles to start the conversation. We can confirm the details before your appointment.</p>
         </div>
         <div className={styles.gallery}>
           <article className={styles.galleryCard + " " + styles.galleryOne}>
@@ -88,9 +88,9 @@ export default function HeavenlyBraidsConcept() {
 
       <section className={styles.bookingSection} id="booking">
         <div className={styles.bookingIntro}>
-          <p className={styles.eyebrow}>YOUR NEXT APPOINTMENT / 02</p>
-          <h2>Let’s get<br /><em>you booked.</em></h2>
-          <p>Choose a service and a preferred time. This preview shows how a simple booking journey could work before connecting the live calendar.</p>
+          <p className={styles.eyebrow}>BOOKING / 02</p>
+          <h2>Choose your<br /><em>appointment.</em></h2>
+          <p>Select a service and a preferred time. The finished site can connect this step to the live booking calendar.</p>
           <div className={styles.depositNote}><span className={styles.depositIcon}>£</span><div><strong>£10 booking deposit</strong><small>Proposed deposit flow · payment is not active in this concept</small></div></div>
         </div>
         <div className={styles.bookingPanel}>
@@ -108,14 +108,14 @@ export default function HeavenlyBraidsConcept() {
             <div><small>YOUR SELECTION</small><strong>{selected.name}</strong><span>{date} · {time}</span></div>
             <span className={styles.summaryPrice}>£10<small>DEPOSIT</small></span>
           </div>
-          <button type="button" className={styles.confirmButton} onClick={showPreview}>CONTINUE TO DEPOSIT PREVIEW <span>↗</span></button>
+          <button type="button" className={styles.confirmButton} onClick={showPreview}>CONTINUE TO DEPOSIT PREVIEW</button>
           {notice && <p className={styles.notice} role="status">{notice}</p>}
           <p className={styles.finePrint}>Concept interaction only. No appointment is reserved and no payment is collected.</p>
         </div>
       </section>
 
       <section className={styles.automation}>
-        <div><p className={styles.eyebrow}>THE DETAILS, HANDLED / 03</p><h2>Less admin.<br /><em>More time for the craft.</em></h2><p>A proposed booking flow that keeps clients informed and helps protect valuable appointment time.</p></div>
+        <div><p className={styles.eyebrow}>BOOKING SUPPORT / 03</p><h2>A simpler way<br /><em>to manage bookings.</em></h2><p>The booking process can handle deposit checks and appointment messages, so fewer details need to be managed manually.</p></div>
         <div className={styles.automationList}>
           <article><span>01</span><div><strong>Deposit verification</strong><p>Payment confirmation is matched to the booking automatically.</p></div><b>PROPOSED</b></article>
           <article><span>02</span><div><strong>Booking confirmation</strong><p>A clear confirmation is sent once the deposit is verified.</p></div><b>PROPOSED</b></article>
@@ -125,11 +125,11 @@ export default function HeavenlyBraidsConcept() {
 
       <section className={styles.finalCta}>
         <p className={styles.eyebrow}>A CONCEPT BY LAMECK ORENGO</p>
-        <h2>Ready for a website<br />that works as <em>beautifully as you do?</em></h2>
-        <p>This is a first visual direction. We can tailor the design, service details, booking rules and payment flow around HeavenlyBraids.</p>
-        <a href="mailto:elorengo26@gmail.com?subject=HeavenlyBraids%20website%20concept&body=Hi%20Lameck%2C%0A%0AI%27d%20like%20to%20discuss%20the%20HeavenlyBraids%20website%20concept." className={styles.primaryButton}>DISCUSS THIS CONCEPT <span>↗</span></a>
+        <h2>A website that makes<br /><em>booking easier.</em></h2>
+        <p>This is an initial concept. The final version can use your actual services, prices, photos, booking rules and payment setup.</p>
+        <a href="mailto:elorengo26@gmail.com?subject=HeavenlyBraids%20website%20concept&body=Hi%20Lameck%2C%0A%0AI%27d%20like%20to%20discuss%20the%20HeavenlyBraids%20website%20concept." className={styles.primaryButton}>TALK ABOUT THE WEBSITE</a>
       </section>
-      <footer className={styles.footer}><a href="#home" className={styles.brand}><span className={styles.brandMark}>H<span>.</span></span><span>HEAVENLY<span>BRAIDS</span><small>YOUR HAIR, YOUR CROWN.</small></span></a><span>CONCEPT PRESENTATION · BUILT BY LAMECK ORENGO</span><a href="https://lamecorengo.vercel.app" target="_blank" rel="noreferrer">DEVELOPER PORTFOLIO ↗</a></footer>
+      <footer className={styles.footer}><a href="#home" className={styles.brand}><span className={styles.brandMark}>H<span>.</span></span><span>HEAVENLY<span>BRAIDS</span><small>YOUR HAIR, YOUR CROWN.</small></span></a><span>WEBSITE CONCEPT · LAMECK ORENGO</span><a href="https://lamecorengo.vercel.app" target="_blank" rel="noreferrer">DEVELOPER PORTFOLIO</a></footer>
       <div className={styles.disclaimer}>DESIGN CONCEPT ONLY · IMAGERY AND SAMPLE CONTENT ARE PLACEHOLDERS FOR DISCUSSION · NO LIVE BOOKINGS OR PAYMENTS</div>
     </main>
   );
