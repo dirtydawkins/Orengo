@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import HeavenlyBraidsConcept from "@/app/concepts/heavenlybraids/HeavenlyBraidsConcept";
+import HeavenlyBraids from "./HeavenlyBraids";
 
 export const metadata: Metadata = {
   title: { absolute: "HeavenlyBraids | Braiding & Protective Styles" },
+  icons: { icon: "/heavenlybraids-icon.svg" },
   description:
     "Explore braiding styles and arrange an appointment with HeavenlyBraids.",
   alternates: { canonical: "/heavenlybraids" },
@@ -15,9 +16,10 @@ export const metadata: Metadata = {
       "Explore braiding styles and arrange an appointment with HeavenlyBraids.",
     images: [],
   },
+  twitter: { card: "summary", title: "HeavenlyBraids | Braiding & Protective Styles", description: "Discover braiding styles and arrange your next appointment with HeavenlyBraids in South London." },
   robots: { index: true, follow: true },
 };
 
 export default function Page() {
-  return <HeavenlyBraidsConcept />;
+  return <HeavenlyBraids />;
 }
