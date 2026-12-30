@@ -12,10 +12,10 @@ export function ConceptFeature() {
       </div>
       <div className={styles.copy}>
         <p className="mono">FEATURED CONCEPT / 01</p>
-        <h2 id="concept-feature-title">A better booking<br /><em>experience.</em></h2>
-        <p>A bespoke website concept for a South London braiding studio, pairing a considered brand experience with a clearer appointment and deposit journey.</p>
+        <h2 id="concept-feature-title">A more useful<br /><em>booking site.</em></h2>
+        <p>A website concept for a London braiding studio, with a clear service showcase and a simpler appointment and deposit journey.</p>
         <div className={styles.tags}><span>BUSINESS WEBSITE</span><span>BOOKING UX</span><span>PAYMENT FLOW</span></div>
-        <Link href="/concepts/heavenlybraids/" className={styles.link}>EXPLORE THE CONCEPT <span>↗</span></Link>
+        <Link href="/concepts/heavenlybraids/" className={styles.link}>VIEW CONCEPT</Link>
         <small className={styles.note}>Independent concept presentation · not a live client website.</small>
       </div>
     </section>
