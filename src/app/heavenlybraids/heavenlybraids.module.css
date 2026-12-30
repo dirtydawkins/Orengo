@@ -159,3 +159,82 @@
 @media(prefers-reduced-motion:reduce){
   .revealReady,.revealReady.revealed,.heroVisual.revealReady,.heroVisual.revealReady.revealed{opacity:1;transform:none;transition:none}
 }
+
+
+/* HeavenlyBraids signature motion: framed photography, soft camera movement and tactile selection. */
+@media(prefers-reduced-motion:no-preference){
+  .heroVisual.revealReady,
+  .studioImage.revealReady{
+    clip-path:inset(3.2% 2.2% 3.2% 2.2%);
+    transition:
+      opacity .9s cubic-bezier(.2,.7,.2,1),
+      transform .9s cubic-bezier(.2,.7,.2,1),
+      clip-path 1.15s cubic-bezier(.22,.68,.18,1);
+  }
+  .heroVisual.revealReady.revealed,
+  .studioImage.revealReady.revealed{clip-path:inset(0)}
+  .heroVisual.revealReady .heroImage,
+  .studioImage.revealReady img{
+    transform:scale(1.075);
+    transition:transform 1.6s cubic-bezier(.18,.65,.2,1);
+  }
+  .heroVisual.revealReady.revealed .heroImage,
+  .studioImage.revealReady.revealed img{transform:scale(1)}
+  .lookCard.revealReady .lookImageWrap,
+  .lookCardSelected.revealReady .lookImageWrap{
+    clip-path:inset(3% 2% 0);
+    transition:clip-path .85s cubic-bezier(.22,.68,.18,1);
+  }
+  .lookCard.revealReady.revealed .lookImageWrap,
+  .lookCardSelected.revealReady.revealed .lookImageWrap{clip-path:inset(0)}
+  .styleRow,.styleActive{
+    transition:background-color .32s ease,padding-left .32s cubic-bezier(.2,.7,.2,1),color .25s ease;
+  }
+  .styleRow:hover,.styleActive:hover{padding-left:16px}
+  .styleActive{background:linear-gradient(90deg,#59604b0d,transparent 72%)}
+  .faqItem>p{animation:faq-settle .34s cubic-bezier(.2,.7,.2,1) both;transform-origin:top}
+  @keyframes faq-settle{
+    from{opacity:0;transform:translateY(-7px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .primaryButton,.headerCta,.lightButton,.lastWordButton{
+    transition:background-color .28s ease,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;
+  }
+  .primaryButton:hover,.headerCta:hover,.lightButton:hover,.lastWordButton:hover{
+    transform:translateY(-2px);
+    box-shadow:0 9px 22px #24231f16;
+  }
+}
+
+/* Scroll-linked camera drift is progressive enhancement, never required for content. */
+@supports ((animation-timeline:view()) and (animation-range:exit 0%)){
+  @media(prefers-reduced-motion:no-preference) and (min-width:761px){
+    .heroImage{
+      animation:hero-camera-drift linear both;
+      animation-timeline:view();
+      animation-range:exit 0% exit 100%;
+    }
+    @keyframes hero-camera-drift{
+      from{transform:scale(1)}
+      to{transform:scale(1.055)}
+    }
+  }
+}
+
+.page{scroll-behavior:smooth;scroll-padding-top:104px}
+.page section[id]{scroll-margin-top:104px}
+@media(max-width:760px){
+  .page{scroll-padding-top:78px}
+  .page section[id]{scroll-margin-top:78px}
+}
+@media(prefers-reduced-motion:reduce){
+  .heroVisual.revealReady,.studioImage.revealReady,
+  .heroVisual.revealReady.revealed,.studioImage.revealReady.revealed,
+  .lookCard.revealReady .lookImageWrap,.lookCardSelected.revealReady .lookImageWrap{
+    clip-path:none;transition:none
+  }
+  .heroVisual.revealReady .heroImage,.studioImage.revealReady img,
+  .heroVisual.revealReady.revealed .heroImage,.studioImage.revealReady.revealed img{
+    transform:none;transition:none
+  }
+}
