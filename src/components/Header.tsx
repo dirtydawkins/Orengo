@@ -29,6 +29,7 @@ function applyDocumentTheme(theme: "light" | "dark") {
 
 export function Header() {
   const pathname = usePathname();
+  if (pathname.startsWith("/concepts/heavenlybraids")) return null;
   const [theme, setTheme] = useState("light");
   const [themePreference, setThemePreference] =
     useState<ThemePreference>("light");
