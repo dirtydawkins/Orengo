@@ -10,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     {
+      url: `${site.url}/concepts/heavenlybraids/`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${site.url}/work/lockd/`,
       changeFrequency: "monthly",
       priority: 0.6,

@@ -9,6 +9,7 @@ import { ProjectSpotlight } from "@/components/ProjectSpotlight";
 import { EngineeringTimeline } from "@/components/EngineeringTimeline";
 import { ProjectConfigurator } from "@/components/ProjectConfigurator";
 import { BeforeAfter } from "@/components/BeforeAfter";
+import { ConceptFeature } from "@/components/ConceptFeature";
 import { comparisons } from "@/data/comparisons";
 import {
   services,
@@ -112,6 +113,7 @@ export default function Home() {
             ({ caseStudy: _notes, ...summary }) => summary,
           )}
         />
+        <ConceptFeature />
         {comparisons.map((comparison) => (
           <BeforeAfter key={comparison.id} comparison={comparison} />
         ))}
